@@ -16,21 +16,21 @@
   color-scheme: light;
 }
 
-/* Warm, low-glare dark palette. Borders and shadows are softened so the
+/* Neutral charcoal dark palette. Borders and shadows are softened so the
    hard offset shadows don't glow, and the accent is lightened so it keeps
    enough contrast on the dark background. */
 :root[data-theme="dark"] {
-  --bg: #17120e;
-  --surface: #231c16;
-  --text: #ece4dc;
-  --muted: #a89a8c;
-  --border: #6f6155;
-  --shadow: #0a0705;
+  --bg: #16171a;
+  --surface: #212226;
+  --text: #e6e7ea;
+  --muted: #9a9ca3;
+  --border: #4b4d54;
+  --shadow: #08080a;
   --accent: #ef8a8f;
   --accent-soft: rgba(239, 138, 143, 0.12);
   --link: #ef8a8f;
-  --toast-bg: #ece4dc;
-  --toast-text: #17120e;
+  --toast-bg: #e6e7ea;
+  --toast-text: #16171a;
   --backdrop: rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
@@ -208,22 +208,36 @@ textarea::placeholder {
   grid-column: 1;
   grid-row: 1 / span 2;
   align-self: start;
-  padding: 0 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
   border: none;
   border-radius: 0.2rem;
   background: none;
   color: var(--muted);
-  font-size: 1rem;
-  letter-spacing: -0.2em;
-  line-height: 1.5;
+  opacity: 0.5;
   cursor: grab;
   touch-action: none;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.card-handle svg {
+  width: 0.625rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+.card:hover .card-handle,
+.card:focus-within .card-handle {
+  opacity: 1;
 }
 
 .card-handle:hover,
 .card-handle:focus-visible {
   color: var(--accent);
-  background-color: var(--accent-soft);
   outline: none;
 }
 
@@ -453,4 +467,8 @@ dialog li {
     animation-timing-function: ease-out;
     transform: scale(1);
   }
+}
+
+dialog > :last-child {
+  margin-bottom: 0;
 }

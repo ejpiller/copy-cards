@@ -82,7 +82,11 @@ function createCard() {
   handle.type = "button";
   handle.className = "card-handle";
   handle.setAttribute("aria-label", "Drag to reorder, or use the arrow keys");
-  handle.textContent = "⋮⋮";
+  handle.innerHTML =
+    '<svg viewBox="0 0 10 16" aria-hidden="true">' +
+    '<circle cx="2" cy="2" r="1.5"/><circle cx="8" cy="2" r="1.5"/>' +
+    '<circle cx="2" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/>' +
+    '<circle cx="2" cy="14" r="1.5"/><circle cx="8" cy="14" r="1.5"/></svg>';
 
   const body = document.createElement("div");
   body.className = "card-text";
