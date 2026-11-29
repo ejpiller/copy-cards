@@ -423,22 +423,6 @@ dialog li {
   cursor: pointer;
 }
 
-/* ---------- Footer ---------- */
-
-.footer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  text-align: center;
-  z-index: -1;
-}
-
-#attribution {
-  font-size: 0.9rem;
-  padding: 0 0.5rem;
-}
-
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
